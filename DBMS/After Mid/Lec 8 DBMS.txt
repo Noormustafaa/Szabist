@@ -1,0 +1,158 @@
+Lec 8 DBMS 
+
+
+CREATE DATABASE practice_db;
+
+USE practice_db;
+
+
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    dept_name VARCHAR(50),
+    city VARCHAR(50),
+    email VARCHAR(100),
+    salary DECIMAL(10, 2)
+);
+
+
+INSERT INTO employees (emp_id, emp_name, dept_name, city, email, salary) VALUES
+(1, 'Ali', 'IT', 'Karachi', 'ali@gmail.com', 45000),
+(2, 'Ayesha', 'HR', 'Lahore', 'ayesha@yahoo.com', 28000),
+(3, 'Bilal', 'IT', 'Karachi', 'bilal@gmail.com', 55000),
+(4, 'Hina', 'Finance', 'Islamabad', 'hina@outlook.com', 32000),
+(5, 'Usman', 'HR', 'Karachi', 'usman@gmail.com', 18000),
+(6, 'Zainab', 'Marketing', 'Lahore', 'zainab@yahoo.com', 22000),
+(7, 'Amir', 'IT', 'Islamabad', 'amir@gmail.com', 60000);
+
+
+--Retrieving Specific Coloumns 
+
+
+SELECT emp_name, dept_name, salary
+FROM employees;
+
+
+
+--2. Select Distinct Rows
+
+
+SELECT DISTINCT dept_name
+FROM employees;
+
+
+--Top Rows (LIMIT)
+
+SELECT emp_name, salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 3;
+
+
+
+
+
+
+
+
+
+
+
+--LIKE Operator
+
+
+SELECT emp_name FROM employees WHERE emp_name LIKE 'A%';
+
+
+SELECT emp_name, email FROM employees WHERE email LIKE '%gmail%';
+
+
+
+--Second character a 
+
+SELECT emp_name FROM employees WHERE emp_name LIKE '_a%';
+
+
+--IN Operator 
+
+--Just retrieve those employes name who's department IT and HR.
+
+SELECT emp_name, dept_name
+FROM employees
+WHERE dept_name IN ('IT', 'HR');
+
+
+--BETWEEN ... AND Operator
+
+SELECT emp_name, salary
+FROM employees
+WHERE salary BETWEEN 20000 AND 50000;
+
+
+--Logical Operator 
+
+
+Logical Operators (AND, OR, NOT)
+
+
+
+-- AND
+SELECT emp_name, dept_name, salary
+FROM employees
+WHERE dept_name = 'IT' AND salary > 45000;
+
+-- OR
+SELECT emp_name, city
+FROM employees
+WHERE city = 'Lahore' OR city = 'Islamabad';
+
+-- NOT
+SELECT emp_name, dept_name
+FROM employees
+WHERE NOT dept_name = 'HR';
+
+
+--Ordering Records (ORDER BY)
+
+SELECT emp_name, dept_name, salary
+FROM employees
+ORDER BY salary DESC, emp_name ASC;
+
+
+--
+
+SELECT emp_name, dept_name, salary
+FROM employees
+ORDER BY salary ASC;
+
+
+SELECT emp_name, dept_name, salary
+FROM employees
+ORDER BY emp_name ASC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
